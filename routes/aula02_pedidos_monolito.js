@@ -45,3 +45,22 @@ router.length('/pedidos/:id', (req, res) => {
 
 module.exports = router;
 
+/*
+ * Comparação ATAM:
+ *
+ * O que melhorou:
+ * - Manutenibilidade: a rota ficou mais simples, pois a regra de negócio
+ *   foi separada nos services e repositories.
+ * - Modificabilidade: alterações na regra de pedidos podem ser feitas no
+ *   service sem precisar alterar diretamente as rotas.
+ * - Testabilidade: cada camada pode ser testada de forma mais isolada.
+ *
+ * O que passou a custar mais caro:
+ * - Complexidade: o sistema agora possui mais arquivos e componentes,
+ *   aumentando a quantidade de código e a estrutura do projeto.
+ * - Desempenho: existe uma pequena sobrecarga devido às chamadas entre
+ *   routes, services e repositories.
+ * - Desenvolvimento: é necessário criar e manter mais módulos, aumentando
+ *   o esforço inicial de implementação.
+ */
+
